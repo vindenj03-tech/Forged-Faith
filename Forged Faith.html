@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORGED FAITH // THE AWAKENING</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<audio id="menuMusic" src="sounds/never meant to belong - Shiro Sagisu.mp3" preload="auto" loop></audio>
+<audio id="clickSound" src="sounds/733769__slv443__click-menu.mp3" preload="auto"></audio>
+<audio id="battleMusic" src="sounds/Anime de Japan - Escalon (Bleach OST).mp3" preload="auto" loop></audio>
+<audio id="spinSound" src="sounds/169464__gnotesoundz__pebble-spin-001.mp3" preload="auto"></audio>
+
+<div id="startMenuOverlay" class="menu-overlay">
+  <video autoplay muted loop playsinline class="menu-bg-video" id="menuVideoBg">
+    <source src="images/menu-bg.mp4" type="video/mp4">
+  </video>
+  <div class="menu-container" id="menuMain">
+    <div class="menu-title">FORGED FAITH</div>
+    <div class="menu-buttons">
+      <button class="menu-btn" data-action="storyMode">Story Mode</button>
+      <button class="menu-btn" data-action="sandbox">Sandbox Forge</button>
+      <button class="menu-btn" data-action="quickRun">Quick Tournament</button>
+      <button class="menu-btn" data-action="loadGame">Load Game</button>
+      <button class="menu-btn" data-action="settings">Settings</button>
+    </div>
+  </div>
+  <div class="menu-container" id="menuQuickRun" style="display:none;">
+    <div class="menu-title">TOURNAMENT SIZE</div>
+    <div class="menu-buttons">
+      <button class="menu-btn" data-action="quick16">16 Fighters</button>
+      <button class="menu-btn" data-action="quick32">32 Fighters</button>
+      <button class="menu-btn" data-action="back">Back</button>
+    </div>
+  </div>
+  <div class="menu-container" id="menuLoad" style="display:none;">
+    <div class="menu-title">LOAD GAME</div>
+    <div id="saveSlotsContainer"></div>
+    <button class="menu-btn" data-action="back">Back</button>
+  </div>
+  <div class="menu-container" id="menuSettings" style="display:none;">
+    <div class="menu-title">SETTINGS</div>
+    <div class="settings-group"><div class="settings-label">Theme</div><button class="menu-btn" data-action="toggleTheme">Toggle Light/Dark</button></div>
+    <div class="settings-group"><div class="settings-label">Sound Effects</div><button class="menu-btn" data-action="toggleSound">Toggle Sound On/Off</button></div>
+    <div class="settings-group"><div class="settings-label">Music</div><button class="menu-btn" data-action="toggleMusic">Toggle Music On/Off</button></div>
+    <div class="settings-group">
+      <div class="settings-label">Color Scheme</div>
+      <div>
+        <span class="color-preset active" style="background:#ffaa00;" data-color="default"></span>
+        <span class="color-preset" style="background:#00aaff;" data-color="blue"></span>
+        <span class="color-preset" style="background:#ff66aa;" data-color="pink"></span>
+        <span class="color-preset" style="background:#66ff66;" data-color="green"></span>
+      </div>
+    </div>
+    <button class="menu-btn" data-action="back">Back</button>
+  </div>
+</div>
+<div id="mainAppContainer" style="display:none;">
+  <button class="secondary-btn exit-btn" id="exitToMenuBtn">[ MENU ]</button>
+  
+  <!-- ===== STORY MODE VIEW ===== -->
+  <div id="storyView" style="display:none;">
+    <div class="wheel-app">
+      <div class="console-header">
+        <h1>📖 FORGED FAITH // THE AWAKENING</h1>
+        <div class="system-status">
+          <div class="status-light"><span class="light"></span> STORY ACTIVE</div>
+        </div>
+      </div>
+      
+      <!-- CHARACTER CREATION SCREEN -->
+      <div id="charCreationScreen">
+        <div style="text-align:center; margin:20px 0;">
+          <h2 class="creation-title">CHARACTER CREATION</h2>
+          <p class="creation-subtitle">Customize your legend or spin for random</p>
+        </div>
+        
+        <div class="creation-grid">
+          <div class="creation-item">
+            <label>✦ Character Name</label>
+            <input type="text" id="charNameInput" placeholder="Enter your name...">
+          </div>
+          
+          <div class="creation-item">
+            <label>⚤ Gender</label>
+            <div style="display:flex; gap:5px;">
+              <select id="genderSelect" style="flex:1;">
+                <option value="">Choose Gender...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <button class="spin-mini-btn" id="spinGenderMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>🧬 Race</label>
+            <div style="display:flex; gap:5px;">
+              <select id="raceSelect" style="flex:1;">
+                <option value="">Choose Race...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinRaceMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>🏹 Archetype</label>
+            <div style="display:flex; gap:5px;">
+              <select id="archetypeSelect" style="flex:1;">
+                <option value="">Choose Archetype...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinArchetypeMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>🌿 Sub-Race</label>
+            <div style="display:flex; gap:5px;">
+              <select id="subraceSelect" style="flex:1;">
+                <option value="">Choose Sub-Race...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinSubraceMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>⚔️ Class</label>
+            <div style="display:flex; gap:5px;">
+              <select id="classSelect" style="flex:1;">
+                <option value="">Choose Class...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinClassMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>✨ Power</label>
+            <div style="display:flex; gap:5px;">
+              <select id="powerSelect" style="flex:1;">
+                <option value="">Choose Power...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinPowerMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>🗡️ Weapon</label>
+            <div style="display:flex; gap:5px;">
+              <select id="weaponSelect" style="flex:1;">
+                <option value="">Choose Weapon...</option>
+              </select>
+              <button class="spin-mini-btn" id="spinWeaponMini">🎲</button>
+            </div>
+          </div>
+          
+          <div class="creation-item">
+            <label>📊 Stats</label>
+            <button class="secondary-btn" id="spinStatsMini" style="width:100%;">🎲 Randomize Stats</button>
+            <div id="statsPreview">HP: ? | STR: ? | DEF: ? | SPD: ?</div>
+          </div>
+        </div>
+        
+        <div style="display:flex; justify-content:center; gap:20px; margin:20px 0;">
+          <button class="spin-btn" id="randomizeAllBtn">🎲 RANDOMIZE ALL</button>
+          <button class="spin-btn btn-action" id="confirmCharacterBtn">✓ BEGIN YOUR JOURNEY</button>
+        </div>
+      </div>
+      
+      <!-- STORY GAMEPLAY SCREEN -->
+      <div id="storyGameplayScreen" style="display:none;">
+        <div class="story-container">
+          <div class="story-panel">
+            <div class="phase-indicator" id="phaseDisplay">⚜️ PHASE 1: THE AWAKENING</div>
+            <div class="story-text" id="storyText">Loading...</div>
+            <div id="memoryFragment" class="memory-fragment" style="display:none;"></div>
+            <div class="story-choices" id="storyChoices"></div>
+          </div>
+          <div class="character-sidebar">
+            <img class="sprite-img" id="charPortrait" src="sprites/default.png" alt="character" style="width:100px; height:100px; margin:0 auto; display:block;">
+            <h3 class="sidebar-heading" id="charNameDisplay">Name</h3>
+            <p class="sidebar-heading" id="charLevel">Lv. 1</p>
+            <div class="coin-display">🪙 <span id="charGold">0</span> Gold</div>
+            <div class="exp-bar"><div class="exp-fill" id="expFill" style="width:0%"></div></div>
+            <p class="exp-text-display" id="expText">0/100 EXP</p>
+            <div class="character-stats">
+              <div class="stat-row"><span>Memories:</span> <span id="memoryCount">0/10</span></div>
+              <div class="stat-row"><span>Race:</span> <span id="charRace">-</span></div>
+              <div class="stat-row"><span>Class:</span> <span id="charClass">-</span></div>
+              <div class="stat-row"><span>HP:</span> <span id="charHP">0/0</span></div>
+              <div class="stat-row"><span>STR:</span> <span id="charSTR">0</span></div>
+              <div class="stat-row"><span>DEF:</span> <span id="charDEF">0</span></div>
+              <div class="stat-row"><span>SPD:</span> <span id="charSPD">0</span></div>
+            </div>
+            <div class="bond-display" id="bondDisplay"></div>
+            <div class="move-list" id="moveList"></div>
+            <button class="secondary-btn" id="openInventoryBtn">🎒 Inventory</button>
+            <div class="inventory-display" id="inventoryDisplay"></div>
+            
+            <div class="save-game-section">
+              <div style="color:var(--accent-green); font-family:'Share Tech Mono',monospace; margin-bottom:5px;">💾 SAVE GAME</div>
+              <button class="secondary-btn" id="saveStoryBtn">[ SAVE STORY ]</button>
+              <button class="secondary-btn" id="loadStoryBtn">[ LOAD STORY ]</button>
+            </div>
+          </div>
+        </div>
+        
+        <div id="battlePanel" style="display:none; margin-top:20px;">
+          <div class="battle-arena">
+            <div class="fighter-panel player">
+              <h3 id="battlePlayerName"></h3>
+              <img class="fighter-sprite sprite-img" id="battlePlayerSprite" src="sprites/default.png" alt="player battle">
+              <div class="hp-bar"><div class="hp-fill" id="battlePlayerHpFill"></div></div>
+              <p class="hp-text" id="battlePlayerHpText"></p>
+            </div>
+            <div class="fighter-panel enemy">
+              <h3 id="battleEnemyName"></h3>
+              <img class="fighter-sprite sprite-img" id="battleEnemySprite" src="sprites/enemies/default.png" alt="enemy battle">
+              <div class="hp-bar"><div class="hp-fill enemy-fill" id="battleEnemyHpFill"></div></div>
+              <p class="hp-text" id="battleEnemyHpText"></p>
+            </div>
+          </div>
+          <div class="battle-log" id="battleLog"></div>
+          <div class="move-panel" id="battleMoves"></div>
+          <button class="secondary-btn" id="fleeBattleBtn">🏃 Flee</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- ===== FORGE VIEW ===== -->
+  <div id="forgeView" style="display:none;">
+    <div class="wheel-app">
+      <div class="console-header">
+        <h1>⚡ FORGED FAITH // FORGE</h1>
+        <div class="system-status">
+          <div class="status-light"><span class="light"></span> SYS.ONLINE</div>
+          <div class="status-light" id="rosterStatus"><span class="light danger"></span> ROSTER: <span id="rosterCountDisplay">0</span>/32</div>
+        </div>
+      </div>
+      <div class="main-layout">
+        <div class="left-panel">
+          <div class="wheel-panel" id="wheelPanel"></div>
+          <div class="individual-spins" id="individualSpins"></div>
+          <div class="stats-grid">
+            <div class="stat-item"><div class="stat-label">STR</div><div class="stat-value" id="strStat">0</div></div>
+            <div class="stat-item"><div class="stat-label">DUR</div><div class="stat-value" id="durStat">0</div></div>
+            <div class="stat-item"><div class="stat-label">SPD</div><div class="stat-value" id="spdStat">0</div></div>
+            <div class="stat-item"><div class="stat-label">FGT</div><div class="stat-value" id="fightStat">0</div></div>
+            <div class="stat-item"><div class="stat-label">WPN</div><div class="stat-value" id="weapStat">0</div></div>
+            <div class="stat-item"><div class="stat-label">PWR</div><div class="stat-value" id="powStat">0</div></div>
+          </div>
+          <div class="quick-info">
+            <span class="info-chip" id="raceChip">◈ RACE: —</span>
+            <span class="info-chip" id="classChip">◈ CLASS: —</span>
+            <span class="info-chip" id="powerChip">◈ POWER: —</span>
+            <span class="info-chip" id="weaponChip">◈ WEAPON: —</span>
+            <span class="info-chip" id="enchantChip">◈ ENCHANT: None</span>
+            <span class="info-chip" id="scoreChip">◈ SCORE: 0</span>
+          </div>
+          <div class="spin-area">
+            <div class="action-group">
+              <button class="secondary-btn btn-action" id="saveBtn">[ SAVE ]</button>
+              <button class="secondary-btn btn-info" id="viewRosterBtn">[ ROSTER <span id="rosterCount">0</span> ]</button>
+              <button class="secondary-btn btn-quick" id="quickFillBtn">[ ⚡ QUICK FILL ]</button>
+              <button class="secondary-btn btn-tournament" id="goToTournamentBtn" disabled>[ 🏆 TOURNAMENT ]</button>
+            </div>
+            <button class="spin-btn" id="spinAllBtn">⟳ SPIN ALL</button>
+          </div>
+        </div>
+        <div class="right-panel" id="characterSheet">
+          <div class="character-header"><span class="character-name" id="charName">[INITIALIZING]</span></div>
+          <div class="character-title" id="charTitle">Awaiting forge sequence...</div>
+          <div class="lore-section" id="loreDesc">> SYSTEM READY. SPIN TO GENERATE COMBATANT PROFILE.</div>
+          <div class="ability-section"><div class="ability-title">▶ RACIAL DATABASE</div><div id="racialAbilities" class="ability-card"><div class="ability-name">[ NO DATA ]</div><div class="ability-desc">Execute SPIN.</div></div></div>
+          <div class="ability-section"><div class="ability-title">▶ POWER REGISTRY</div><div id="powerAbilities" class="ability-card"><div class="ability-name">[ NO DATA ]</div><div class="ability-desc">Execute SPIN.</div></div></div>
+          <div class="ability-section"><div class="ability-title">▶ ARMORY MANIFEST</div><div id="combatAbilities" class="ability-card"><div class="ability-name">[ NO DATA ]</div><div class="ability-desc">Execute SPIN.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ===== TOURNAMENT VIEW ===== -->
+  <div id="tournamentView" style="display:none;">
+    <div class="wheel-app">
+      <div class="console-header">
+        <h1>🏆 FORGED FAITH // TOURNAMENT</h1>
+        <div class="system-status"><div class="status-light"><span class="light"></span> BATTLE SYSTEM ONLINE</div></div>
+      </div>
+      <div style="margin-bottom:20px; display:flex; gap:20px; align-items:center;">
+        <span style="color:#ccddff;">CONTROL MODE:</span>
+        <button class="secondary-btn active" id="pvpModeBtn" style="background:#1a6a2a;">[ PVP ]</button>
+        <button class="secondary-btn" id="pvaiModeBtn">[ VS AI ]</button>
+        <button class="secondary-btn" id="backToForgeBtn" style="margin-left:auto;">[ BACK TO FORGE ]</button>
+        <span style="color:var(--text-secondary);" id="roundInfo">Select fighters</span>
+      </div>
+      <div class="battle-arena">
+        <div class="fighter-panel player">
+          <h3 id="tourneyPlayerName">SELECT FIGHTER</h3>
+          <img class="fighter-sprite sprite-img" id="tourneyPlayerSprite" src="sprites/default.png" alt="player">
+          <div class="hp-bar"><div class="hp-fill" id="tourneyPlayerHpFill" style="width:100%"></div></div>
+          <p class="hp-text" id="tourneyPlayerHpText"></p>
+          <button class="secondary-btn" id="selectPlayerBtn">[ SELECT PLAYER ]</button>
+        </div>
+        <div class="fighter-panel enemy">
+          <h3 id="tourneyEnemyName">SELECT FIGHTER</h3>
+          <img class="fighter-sprite sprite-img" id="tourneyEnemySprite" src="sprites/default.png" alt="enemy">
+          <div class="hp-bar"><div class="hp-fill enemy-fill" id="tourneyEnemyHpFill" style="width:100%"></div></div>
+          <p class="hp-text" id="tourneyEnemyHpText"></p>
+          <button class="secondary-btn" id="selectEnemyBtn">[ SELECT ENEMY ]</button>
+        </div>
+      </div>
+      <div class="battle-log" id="battleLogTourney"><div class="log-entry">> Select fighters to begin.</div></div>
+      <div class="move-panel" id="tourneyMoves"></div>
+      <div class="control-panel">
+        <button class="secondary-btn btn-action" id="startBattleBtn" disabled>[ START BATTLE ]</button>
+        <button class="secondary-btn btn-danger" id="resetBattleBtn">[ RESET ]</button>
+        <button class="secondary-btn" id="nextMatchBtn" disabled>[ NEXT MATCH ]</button>
+      </div>
+      <div class="tournament-bracket">
+        <div class="bracket-title">▶ TOURNAMENT BRACKET</div>
+        <div class="bracket-rounds" id="bracketDisplay"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROSTER MODAL -->
+<div id="rosterModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header"><h2>◈ COMBATANT ROSTER ◈</h2><span class="close-modal" id="closeRoster">&times;</span></div>
+    <div style="display:flex; gap:10px; margin-bottom:15px;"><button class="secondary-btn btn-danger" id="clearRosterBtn">[ CLEAR ALL ]</button><span style="margin-left:auto; color:var(--text-bright);">Total: <span id="rosterModalCount">0</span></span></div>
+    <div class="filter-bar">
+      <div class="filter-group"><label>RACE:</label><select id="filterRace"><option value="">ALL</option></select></div>
+      <div class="filter-group"><label>CLASS:</label><select id="filterClass"><option value="">ALL</option></select></div>
+      <button class="secondary-btn" id="applyFilterBtn">[ APPLY ]</button>
+    </div>
+    <div id="rosterGrid" class="roster-grid"></div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+  <div class="modal-content" style="max-width:600px;">
+    <div class="modal-header"><h2>✎ EDIT COMBATANT</h2><span class="close-modal" id="closeEditModal">&times;</span></div>
+    <form id="editForm" class="edit-form">
+      <input type="hidden" id="editId">
+      <div class="form-group"><label>Name</label><input type="text" id="editName"></div>
+      <div class="form-group"><label>Race</label><select id="editRace"></select></div>
+      <div class="form-group"><label>Archetype</label><input type="text" id="editArchetype"></div>
+      <div class="form-group"><label>Class</label><input type="text" id="editClass"></div>
+      <div class="form-group"><label>Power</label><select id="editPower"></select></div>
+      <div class="form-group"><label>Weapon</label><select id="editWeapon"></select></div>
+      <div class="form-group"><label>STR (1-10)</label><input type="number" id="editStr" min="1" max="10"></div>
+      <div class="form-group"><label>DUR (1-10)</label><input type="number" id="editDur" min="1" max="10"></div>
+      <div class="form-group"><label>SPD (1-10)</label><input type="number" id="editSpd" min="1" max="10"></div>
+      <div class="form-group"><label>Fight Skill (1-10)</label><input type="number" id="editFight" min="1" max="10"></div>
+      <div class="form-group"><label>Weapon Skill (1-10)</label><input type="number" id="editWeaponSkill" min="1" max="10"></div>
+      <div class="form-group"><label>Power Skill (1-10)</label><input type="number" id="editPowerSkill" min="1" max="10"></div>
+      <div style="grid-column:span 2; display:flex; gap:10px; justify-content:flex-end;"><button type="button" class="secondary-btn" id="cancelEditBtn">Cancel</button><button type="submit" class="secondary-btn btn-action">Save</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- SELECT FIGHTER MODAL -->
+<div id="selectFighterModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header"><h2>SELECT FIGHTER</h2><span class="close-modal" id="closeSelectModal">&times;</span></div>
+    <div id="selectFighterGrid" class="roster-grid" style="max-height:400px; overflow-y:auto;"></div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
